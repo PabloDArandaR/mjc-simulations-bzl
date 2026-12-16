@@ -1,0 +1,6 @@
+bazel-*
+MODULE.bazel.lock
+
+
+.venv/
+__pycache__/

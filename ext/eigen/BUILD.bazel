@@ -1,0 +1,20 @@
+load("@rules_foreign_cc//foreign_cc:defs.bzl", "cmake")
+
+filegroup(
+    name = "srcs",
+    srcs = glob(["src/**"], exclude = ["src/.git/**"]),
+)
+
+cmake(
+    name = "eigen",
+    lib_source = ":srcs",
+    cache_entries = {
+        "CMAKE_BUILD_TYPE": "Release",
+        "EIGEN_BUILD_BLAS": "OFF",
+        "EIGEN_BUILD_LAPACK": "OFF",
+        "BUILD_TESTING": "OFF",
+        "EIGEN_BUILD_DOC": "OFF",
+    },
+    out_headers_only = True,
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,10 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "control",
+    hdrs = glob(["include/**/*.h"]),
+    srcs = glob(["src/**/*.cpp"]),
+    includes=["include"],
+    deps = ["//ext/eigen"],
+    visibility = ["//visibility:public"],
+)

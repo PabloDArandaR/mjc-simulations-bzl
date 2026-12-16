@@ -1,0 +1,20 @@
+load("@rules_foreign_cc//foreign_cc:defs.bzl", "cmake")
+
+filegroup(
+    name = "srcs",
+    srcs = glob(["src/**"], exclude = ["src/.git/**"]),
+)
+
+cmake(
+    name = "mujoco",
+    lib_source = ":srcs",
+    cache_entries = {
+        "CMAKE_BUILD_TYPE": "Release",
+        "MUJOCO_BUILD_EXAMPLES": "OFF",
+        "MUJOCO_BUILD_SIMULATE": "OFF",
+        "MUJOCO_BUILD_TESTS": "OFF",
+        "MUJOCO_TEST_PYTHON_UTIL": "OFF",
+    },
+    out_shared_libs = ["libmujoco.so.3.3.7"],
+    visibility = ["//visibility:public"],
+)

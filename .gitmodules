@@ -1,0 +1,9 @@
+[submodule "ext/mujoco/src"]
+	path = ext/mujoco/src
+	url = https://github.com/google-deepmind/mujoco.git
+[submodule "ext/eigen/src"]
+	path = ext/eigen/src
+	url = https://gitlab.com/libeigen/eigen.git
+[submodule "ext/mujoco_menagerie/src"]
+	path = ext/mujoco_menagerie/src
+	url = https://github.com/google-deepmind/mujoco_menagerie.git
