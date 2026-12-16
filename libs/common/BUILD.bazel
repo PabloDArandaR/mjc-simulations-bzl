@@ -1,0 +1,10 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "common",
+    hdrs = glob(["include/**/*.h"], allow_empty=True),
+    srcs = glob(["src/**/*.cpp"], allow_empty=True),
+    includes=["include"],
+    deps = ["//ext/eigen"],
+    visibility = ["//visibility:public"],
+)
