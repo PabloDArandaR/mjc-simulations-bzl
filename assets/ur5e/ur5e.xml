@@ -1,0 +1,68 @@
+<mujoco model="ur">
+  <compiler angle="radian" meshdir="."/>
+
+  <asset>
+    <mesh name="base" content_type="model/obj" file="meshes/visual/base.obj"/>
+    <mesh name="base1" content_type="model/stl" file="meshes/collision/base.stl"/>
+    <mesh name="shoulder" content_type="model/obj" file="meshes/visual/shoulder.obj"/>
+    <mesh name="shoulder1" content_type="model/stl" file="meshes/collision/shoulder.stl"/>
+    <mesh name="upperarm" content_type="model/obj" file="meshes/visual/upperarm.obj"/>
+    <mesh name="upperarm1" content_type="model/stl" file="meshes/collision/upperarm.stl"/>
+    <mesh name="forearm" content_type="model/obj" file="meshes/visual/forearm.obj"/>
+    <mesh name="forearm1" content_type="model/stl" file="meshes/collision/forearm.stl"/>
+    <mesh name="wrist1" content_type="model/obj" file="meshes/visual/wrist1.obj"/>
+    <mesh name="wrist11" content_type="model/stl" file="meshes/collision/wrist1.stl"/>
+    <mesh name="wrist2" content_type="model/obj" file="meshes/visual/wrist2.obj"/>
+    <mesh name="wrist21" content_type="model/stl" file="meshes/collision/wrist2.stl"/>
+    <mesh name="wrist3" content_type="model/obj" file="meshes/visual/wrist3.obj"/>
+    <mesh name="wrist31" content_type="model/stl" file="meshes/collision/wrist3.stl"/>
+  </asset>
+
+  <worldbody>
+    <frame quat="0 0 0 1">
+      <geom pos="1.18585e-20 -2.40451e-18 -4.02456e-16" quat="0 0 0 1" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="base"/>
+      <geom pos="-1.29173e-20 -1.35525e-20 -3.95517e-16" quat="0 0 0 1" type="mesh" mesh="base1"/>
+      <body name="shoulder_link" pos="0 0 0.1625">
+        <inertial pos="0 -0.00193 -0.02561" quat="0.73527 -0.287588 0.218944 0.573354" mass="3.761" diaginertia="0.00703079 0.0070003 0.00602478"/>
+        <joint name="shoulder_pan_joint" range="-6.28319 6.28319" actuatorfrcrange="-150 150"/>
+        <geom quat="0 0 0 1" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="shoulder"/>
+        <geom quat="0 0 0 1" type="mesh" mesh="shoulder1"/>
+        <body name="upper_arm_link" quat="0.707107 0.707107 0 0">
+          <inertial pos="-0.2125 0 0.11336" quat="0.500275 0.499641 0.500368 0.499716" mass="8.058" diaginertia="0.333881 0.332472 0.0150588"/>
+          <joint name="shoulder_lift_joint" range="-6.28319 6.28319" actuatorfrcrange="-150 150"/>
+          <geom pos="0 0 0.138" quat="0.5 0.5 -0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="upperarm"/>
+          <geom pos="0 0 0.138" quat="0.5 0.5 -0.5 -0.5" type="mesh" mesh="upperarm1"/>
+          <body name="forearm_link" pos="-0.425 0 0">
+            <inertial pos="-0.2422 0 0.0265" quat="0.501301 0.498381 0.510711 0.489375" mass="2.846" diaginertia="0.0787927 0.0785102 0.00397103"/>
+            <joint name="elbow_joint" range="-3.14159 3.14159" actuatorfrcrange="-150 150"/>
+            <geom pos="0 0 0.007" quat="0.5 0.5 -0.5 -0.5" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="forearm"/>
+            <geom pos="0 0 0.007" quat="0.5 0.5 -0.5 -0.5" type="mesh" mesh="forearm1"/>
+            <body name="wrist_1_link" pos="-0.3922 0 0.1333">
+              <inertial pos="0 -0.01634 -0.0018" quat="0.482884 0.875621 0.0101018 -0.00281819" mass="1.37" diaginertia="0.00165502 0.00142363 0.00119868"/>
+              <joint name="wrist_1_joint" range="-6.28319 6.28319" actuatorfrcrange="-28 28"/>
+              <geom pos="0 0 -0.127" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="wrist1"/>
+              <geom pos="0 0 -0.127" quat="0.707107 0.707107 0 0" type="mesh" mesh="wrist11"/>
+              <body name="wrist_2_link" pos="0 -0.0997 -2.04488e-11" quat="0.707107 0.707107 0 0">
+                <inertial pos="0 0.01634 -0.0018" quat="0.759847 0.649632 -0.0119443 0.0216264" mass="1.3" diaginertia="0.00135637 0.00128607 0.00095814"/>
+                <joint name="wrist_2_joint" range="-6.28319 6.28319" actuatorfrcrange="-28 28"/>
+                <geom pos="0 0 -0.0997" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="wrist2"/>
+                <geom pos="0 0 -0.0997" quat="1 0 0 0" type="mesh" mesh="wrist21"/>
+                <body name="wrist_3_link" pos="0 0.0996 -2.04283e-11" quat="0.707107 -0.707107 0 0">
+                  <inertial pos="0 0 -0.001159" quat="0.0048234 0.706235 -0.0143444 0.707816" mass="0.365" diaginertia="0.000257573 0.000189069 0.000186938"/>
+                  <joint name="wrist_3_joint" range="-6.28319 6.28319" actuatorfrcrange="-28 28"/>
+                  <geom pos="0 -0.0005 -0.0989" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="wrist3"/>
+                  <geom pos="0 -0.0005 -0.0989" quat="0.707107 0.707107 0 0" type="mesh" mesh="wrist31"/>
+                  <frame quat="0 1 0 0"/>
+                  <frame quat="0.5 -0.5 -0.5 -0.5">
+                    <frame quat="0.5 0.5 0.5 0.5"/>
+                  </frame>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </frame>
+    <frame quat="0 0 0 1"/>
+  </worldbody>
+</mujoco>
