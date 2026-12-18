@@ -1,0 +1,10 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "empty_sim",
+    srcs = glob(["src/**/*.cpp"], allow_empty=True),
+    includes=["include"],
+    deps = ["//ext/eigen", "//ext/mujoco", "//libs/sim"],
+    visibility = ["//visibility:public"],
+    data = ["//assets:fr3"]
+)
