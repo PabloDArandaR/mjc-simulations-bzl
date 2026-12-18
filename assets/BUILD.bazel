@@ -1,0 +1,9 @@
+filegroup(
+       name = "fr3",
+       srcs = glob([
+           "franka_fr3/fr3v2.xml",
+           "franka_fr3/scene.xml",
+           "franka_fr3/meshes/**",
+       ]),
+       visibility = ["//visibility:public"],
+)
