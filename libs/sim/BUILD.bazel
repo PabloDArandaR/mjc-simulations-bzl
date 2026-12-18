@@ -5,6 +5,6 @@ cc_library(
     hdrs = glob(["include/**/*.h"], allow_empty=True),
     srcs = glob(["src/**/*.cpp"], allow_empty=True),
     includes=["include"],
-    deps = ["//ext/eigen", "//libs/common"],
+    deps = ["//ext/eigen", "//ext/mujoco", "//libs/common"],
     visibility = ["//visibility:public"],
 )

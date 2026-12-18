@@ -2,6 +2,7 @@
 
 #include <eigen3/Eigen/Geometry>
 #include <filesystem>
+#include <mujoco/mjmodel.h>
 #include <vector>
 
 #include <eigen3/Eigen/Core>
@@ -21,6 +22,8 @@ class Model {
     std::vector<std::filesystem::path> getXMLMeshes() {
         return m_meshesFilepath;
     };
+
+    mjModel *getMJCModel();
 
   private:
     std::filesystem::path m_xmlFilepath;
