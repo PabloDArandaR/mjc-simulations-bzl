@@ -10,11 +10,14 @@ cmake(
     lib_source = ":srcs",
     cache_entries = {
         "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_FLAGS": "-Wno-error=discarded-qualifiers",
+	"CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE": "OFF",
         "MUJOCO_BUILD_EXAMPLES": "OFF",
         "MUJOCO_BUILD_SIMULATE": "OFF",
         "MUJOCO_BUILD_TESTS": "OFF",
         "MUJOCO_TEST_PYTHON_UTIL": "OFF",
     },
     out_shared_libs = ["libmujoco.so.3.3.7"],
+    tags = ["requires-network"],  # MuJoCo's CMake build fetches pinned dependencies.
     visibility = ["//visibility:public"],
 )

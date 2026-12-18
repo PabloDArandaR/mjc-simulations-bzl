@@ -1,7 +1,7 @@
 module(name = "myproject")
 
 bazel_dep(name = "rules_cc", version = "0.2.22")
-bazel_dep(name = "rules_foreign_cc", version = "0.15.1")
+bazel_dep(name = "rules_foreign_cc", version = "0.16.0")
 
 bazel_dep(name = "hedron_compile_commands", dev_dependency = True)
 git_override(
