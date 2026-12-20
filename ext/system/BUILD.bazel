@@ -1,0 +1,26 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+alias(
+    name = "wayland",
+    actual = "@system_libs//:wayland",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "x11",
+    actual = "@system_libs//:x11",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "opengl",
+    actual = "@system_libs//:opengl",
+    visibility = ["//visibility:public"],
+)
+
+# Everything GLFW needs from the host. `bazel build //ext/system` checks it all.
+cc_library(
+    name = "system",
+    deps = [":opengl", ":wayland", ":x11"],
+    visibility = ["//visibility:public"],
+)

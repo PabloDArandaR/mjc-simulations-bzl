@@ -9,3 +9,6 @@ git_override(
        remote = "https://github.com/hedronvision/bazel-compile-commands-extractor.git",
        commit = "abb61a688167623088f8768cc9264798df6a9d10",
 )
+
+system_deps = use_extension("//ext/system:extensions.bzl", "system_deps")
+use_repo(system_deps, "system_libs")
